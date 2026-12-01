@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanizando la ausencia · Representación de datos sobre femicidios en el Sur Austral</title>
+<meta name="description" content="Proyecto de investigación-creación de la Universidad Austral de Chile que traduce datos sobre femicidios en el Sur Austral en imágenes que resguardan la dignidad de las víctimas.">
+<meta property="og:title" content="Humanizando la ausencia">
+<meta property="og:description" content="Representación de datos sobre femicidios en el Sur Austral. Proyecto de investigación-creación, UACh.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2A2622">
+<link rel="icon" type="image/png" href="img/identidad/favicon.png">
+<style>
+@font-face{font-family:"Phudu";src:url("fonts/Phudu-VariableFont_wght.ttf") format("truetype");font-weight:300 900;font-display:swap;}
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-Italic-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-style:italic;font-display:swap;}
+
+:root{
+  --papel:#E1D9CD; --papel-2:#D3C8B8; --tinta:#2A2622; --tinta-2:#3A3530;
+  --naranjo:#D55200; --ceniza:#7A7268; --tenue:#A99F92;
+  --m:clamp(20px,5vw,72px);
+  --ancho:1180px;
+  --cab:72px;
+  --t-base:clamp(17px,0.55vw + 14px,21px);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+html,body{overflow-x:clip;}
+body{font-family:"Montserrat",sans-serif;color:var(--tinta);background:var(--papel) url("img/identidad/fondo_01.jpg") center/cover fixed;font-size:var(--t-base);line-height:1.55;-webkit-text-size-adjust:100%;}
+body::before{content:"";position:fixed;inset:0;background:rgba(225,217,205,.62);pointer-events:none;z-index:-1;}
+img{display:block;max-width:100%;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;}
+a{color:inherit;}
+:focus-visible{outline:3px solid var(--naranjo);outline-offset:3px;}
+h1,h2,h3{font-family:"Phudu",sans-serif;font-weight:800;line-height:.95;}
+p{max-width:38em;}
+.wrap{max-width:var(--ancho);margin:0 auto;padding:0 var(--m);}
+.leve{color:var(--ceniza);}
+.oscuro{background:var(--tinta);color:var(--papel);}
+.oscuro .leve{color:var(--tenue);}
+
+/* ---------- Cabecera ---------- */
+.cab{position:sticky;top:0;z-index:30;height:var(--cab);background:var(--tinta);color:var(--papel);}
+.cab .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.cab .marca img{height:40px;width:auto;}
+.menu-sup{display:flex;gap:6px;align-items:center;}
+.menu-sup a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 14px;color:var(--papel-2);position:relative;}
+.menu-sup a.act{color:var(--papel);}
+.menu-sup a.act::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:4px;background:var(--naranjo);}
+.menu-sup .ig{border:2px solid #6E665D;margin-left:10px;display:flex;gap:8px;align-items:center;}
+.menu-sup svg{width:20px;height:20px;}
+
+/* menú inferior en celular */
+.menu-inf{display:none;}
+@media (max-width:760px){
+  .menu-sup{display:none;}
+  .cab{height:60px;} .cab .marca img{height:34px;}
+  .menu-inf{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tinta);color:var(--papel-2);height:calc(68px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);}
+  .menu-inf a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;text-decoration:none;position:relative;}
+  .menu-inf svg{width:24px;height:24px;}
+  .menu-inf a.act{color:var(--papel);}
+  .menu-inf a.act::before{content:"";position:absolute;top:0;left:24%;right:24%;height:4px;background:var(--naranjo);}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom));}
+}
+
+/* ---------- Páginas ---------- */
+.pagina{display:none;}
+.pagina.on{display:block;animation:aparece .35s ease;}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.sec{padding:clamp(56px,8vw,110px) 0;}
+.titulo{font-size:clamp(52px,9vw,124px);margin-bottom:.4em;}
+.sec h2{font-size:clamp(38px,5.2vw,76px);margin-bottom:.45em;}
+.sec h3{font-size:clamp(26px,2.8vw,44px);margin-bottom:.4em;}
+.sec p+p{margin-top:1em;}
+
+/* ---------- Portada ---------- */
+.portada{background:var(--naranjo) url("img/identidad/fondo_02.jpg") center/cover;color:var(--papel);overflow:hidden;}
+.portada .wrap{padding-top:clamp(56px,10vw,130px);padding-bottom:clamp(40px,6vw,80px);}
+.lockup{width:min(640px,100%);}
+.lockup .sub{margin-top:5%;font-weight:600;line-height:1.25;max-width:none;}
+.lockup .sub span{display:block;white-space:nowrap;}
+.franja{display:flex;overflow:hidden;margin-top:clamp(40px,6vw,72px);}
+.pista{display:flex;gap:16px;animation:deriva 60s linear infinite;flex:none;}
+.pista img{height:clamp(190px,26vw,360px);width:auto;flex:none;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply;opacity:.85;}
+@keyframes deriva{to{transform:translateX(-50%);}}
+.bajar{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(32px,5vw,56px);font-weight:600;font-size:clamp(17px,1.6vw,22px);text-decoration:none;}
+.bajar span{width:52px;height:52px;border:3px solid var(--papel);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.bajar svg{width:24px;height:24px;}
+
+/* ---------- Inicio ---------- */
+.lead{font-size:clamp(20px,1.9vw,30px);line-height:1.45;font-weight:500;max-width:30em;}
+.puertas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(36px,5vw,64px);}
+.puerta{display:flex;flex-direction:column;background:var(--tinta);color:var(--papel);text-decoration:none;transition:background .2s;}
+.puerta:hover{background:var(--tinta-2);}
+.puerta .foto{display:block;position:relative;height:240px;background:var(--naranjo) url("img/identidad/fondo_02.jpg") center/cover;overflow:hidden;}
+.puerta .foto img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply;opacity:.85;}
+.puerta .txt{padding:28px 30px 32px;display:flex;flex-direction:column;gap:12px;border-top:8px solid transparent;transition:border-color .2s;}
+.puerta:hover .txt{border-top-color:var(--naranjo);}
+.puerta h2{font-size:clamp(34px,3.4vw,52px);margin:0;}
+.puerta p{font-size:.92em;line-height:1.45;color:var(--papel-2);}
+@media (max-width:900px){
+  .puertas{grid-template-columns:1fr;gap:16px;}
+  .puerta{display:grid;grid-template-columns:34% minmax(0,1fr);min-height:160px;}
+  .puerta h2{font-size:clamp(26px,7.4vw,40px);}
+  .puerta .foto{height:auto;min-height:170px;}
+  .puerta .txt{border-top:0;padding:22px;justify-content:center;}
+}
+.instagram{display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:center;margin-top:clamp(48px,6vw,80px);}
+.instagram b{display:block;font-family:"Phudu";font-size:clamp(30px,3vw,44px);font-weight:700;line-height:1;margin-bottom:10px;}
+.boton{display:inline-block;background:var(--naranjo);color:var(--papel);font-weight:700;text-decoration:none;padding:14px 26px;margin-top:16px;}
+.boton:hover{background:#B84600;}
+.solo-movil{display:none;}
+@media (max-width:760px){
+  .instagram{grid-template-columns:1fr;gap:8px;}
+  .instagram .qr{display:none;}
+  .solo-movil{display:inline-block;}
+  .solo-pc{display:none;}
+}
+.apoyo{font-size:.85em;line-height:1.5;margin-top:44px;padding-top:24px;border-top:2px solid rgba(42,38,34,.25);max-width:none;}
+
+/* ---------- El proyecto ---------- */
+.dilema{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:32px 0 28px;}
+.dilema div{border:3px solid var(--tinta);padding:clamp(20px,2.4vw,34px);}
+.dilema b{font-family:"Phudu";font-size:clamp(28px,2.6vw,40px);font-weight:700;display:block;margin-bottom:10px;line-height:1;}
+.dilema span{font-size:.95em;line-height:1.45;display:block;}
+@media (max-width:600px){.dilema{grid-template-columns:1fr;}}
+.camino{background:var(--naranjo);color:var(--papel);padding:clamp(24px,3vw,44px);font-size:clamp(19px,1.8vw,26px);line-height:1.45;font-weight:600;max-width:none;}
+.fuente{display:flex;gap:clamp(18px,2.6vw,36px);margin-top:48px;align-items:flex-start;max-width:900px;}
+.fuente .n{font-family:"Phudu";font-weight:800;line-height:.72;color:var(--naranjo);flex:none;font-size:160px;}
+.fuente p{line-height:1.4;min-width:0;}
+.fuente-nota{line-height:1.4;margin-top:22px;max-width:900px;}
+
+.marcos{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:20px;}
+@media (max-width:800px){.marcos{grid-template-columns:1fr;gap:40px;}}
+.marco{border-left:8px solid var(--naranjo);padding-left:clamp(20px,2.4vw,36px);}
+.marco p.ref{font-size:.85em;margin-bottom:14px;color:var(--tenue);font-style:italic;}
+.marco p.cita{font-family:"Phudu";font-size:clamp(36px,3.6vw,56px);font-weight:600;line-height:1;margin:6px 0 16px;color:var(--papel);max-width:none;}
+
+.elipsis{margin-top:36px;background:rgba(255,255,255,.35);padding:clamp(18px,2.4vw,30px);display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,3vw,40px);align-items:center;}
+.elipsis svg{width:100%;height:auto;display:block;}
+.elipsis figcaption b{font-family:"Phudu";font-size:clamp(30px,3vw,44px);display:block;margin-bottom:10px;font-weight:700;line-height:1;}
+.elipsis figcaption span{line-height:1.5;display:block;}
+@media (max-width:760px){.elipsis{grid-template-columns:1fr;}}
+
+.ejes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;}
+.eje{background:var(--tinta-2);padding:clamp(24px,3vw,44px);}
+.eje:last-child{grid-column:1/-1;}
+@media (max-width:900px){.ejes{grid-template-columns:1fr;}}
+.eje h3{font-size:clamp(28px,2.6vw,40px);margin:0 0 18px;color:var(--naranjo);}
+.eje .cifra{font-family:"Phudu";font-weight:800;font-size:clamp(76px,8vw,112px);line-height:.85;color:var(--papel);}
+.eje .cifra small{font-size:.36em;font-weight:600;margin-left:6px;}
+.eje .cifra small.larga{display:block;margin:10px 0 0;font-size:.3em;}
+.eje svg{max-width:100%;}
+.eje p.que{color:var(--papel);margin-top:14px;max-width:none;line-height:1.45;}
+.eje svg{width:100%;height:auto;display:block;margin:28px 0 14px;overflow:visible;}
+.eje .metafora{font-size:.82em;color:var(--tenue);font-style:italic;margin-top:10px;}
+.nota{font-size:.82em;color:var(--tenue);margin-top:32px;}
+
+.carrusel{display:flex;gap:20px;overflow-x:auto;margin:32px calc(-1*var(--m)) 0;padding:0 var(--m) 12px;scroll-snap-type:x mandatory;scroll-padding-left:var(--m);scrollbar-width:thin;}
+.carrusel button{flex:none;width:min(860px,84vw);scroll-snap-align:start;}
+.carrusel img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;}
+.carrusel .pie{font-size:.88em;line-height:1.4;margin-top:12px;}
+.carrusel .pie b{display:block;}
+.desliza{font-size:.82em;margin-top:16px;color:var(--ceniza);}
+.carr-ctrl{display:flex;gap:10px;margin-top:16px;}
+.carr-ctrl button{width:52px;height:52px;border:2px solid var(--tinta);display:flex;align-items:center;justify-content:center;}
+.carr-ctrl svg{width:24px;height:24px;}
+@media (hover:none){.carr-ctrl{display:none;}}
+
+.niveles{margin-top:28px;}
+.niveles div{display:grid;grid-template-columns:minmax(140px,240px) 1fr;gap:24px;padding:22px 0;border-top:2px solid rgba(42,38,34,.25);}
+.niveles b{font-family:"Phudu";font-size:clamp(26px,2.4vw,36px);line-height:1;font-weight:700;}
+@media (max-width:560px){.niveles div{grid-template-columns:1fr;gap:6px;}}
+
+.creditos{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:28px;}
+.creditos div{line-height:1.5;}
+.creditos dt{font-weight:700;}
+@media (max-width:760px){.creditos{grid-template-columns:1fr;}}
+.logos{display:flex;align-items:center;gap:clamp(28px,4vw,56px);margin-top:56px;flex-wrap:wrap;}
+.logos img{height:clamp(52px,6vw,80px);width:auto;}
+
+/* ---------- Exploraciones ---------- */
+.nombres{font-family:"Phudu";font-size:clamp(30px,3.6vw,54px);font-weight:700;line-height:1.05;margin-top:14px;max-width:none;}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.chips span{font-size:.92em;font-weight:600;padding:8px 18px;border:2px solid var(--tinta);}
+.chips.ejes-c span{border-color:var(--naranjo);color:var(--naranjo);}
+.grupo{margin-top:40px;}
+.resumen{margin-top:48px;width:100%;display:block;}
+.mosaico{columns:3;column-gap:20px;margin-top:36px;}
+.mosaico button{display:block;width:100%;margin-bottom:20px;break-inside:avoid;}
+@media (max-width:900px){.mosaico{columns:2;column-gap:14px;}.mosaico button{margin-bottom:14px;}}
+
+/* ---------- Prototipos ---------- */
+.lista{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+@media (max-width:1000px){.lista{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.lista{grid-template-columns:1fr;}}
+.proyecto{display:flex;flex-direction:column;background:var(--tinta);color:var(--papel);text-decoration:none;}
+.proyecto .portadita{aspect-ratio:4/5;background-size:cover;background-position:center top;}
+.proyecto .info{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.proyecto h3{font-size:clamp(30px,2.6vw,40px);margin:0;color:var(--papel);}
+.proyecto .autora{font-weight:600;color:var(--papel-2);font-size:.92em;}
+.proyecto .ver{margin-top:auto;align-self:flex-start;font-weight:700;background:var(--naranjo);padding:12px 20px;font-size:.9em;}
+.proyecto:hover .ver{background:#B84600;}
+
+/* detalle */
+#detalle{background:var(--tinta);color:var(--papel);}
+.volver{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--papel-2);margin-bottom:28px;}
+.volver svg{width:24px;height:24px;}
+#detalle h1{font-size:clamp(46px,7vw,100px);margin-bottom:16px;}
+#detalle .autora{font-weight:600;color:var(--papel-2);}
+#detalle .desc{color:#C9BFB1;margin-top:20px;}
+.pestanas{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border:2px solid var(--papel-2);max-width:760px;}
+.pestanas button{padding:16px 8px;font-weight:700;text-align:center;font-size:clamp(15px,1.4vw,19px);}
+.pestanas button+button{border-left:2px solid var(--papel-2);}
+.pestanas button.act{background:var(--papel);color:var(--tinta);}
+.lamina{margin-top:24px;width:100%;height:min(82vh,1100px);display:flex;align-items:center;justify-content:center;background:#1E1B18;position:relative;cursor:zoom-in;}
+.lamina img{max-width:100%;max-height:100%;object-fit:contain;}
+.lamina .lupa{position:absolute;right:16px;bottom:16px;background:var(--naranjo);color:var(--papel);font-weight:700;padding:10px 18px;display:flex;gap:10px;align-items:center;font-size:.9em;}
+.lamina .lupa svg{width:22px;height:22px;}
+@media (max-width:760px){.lamina{height:auto;min-height:300px;padding:12px;}}
+
+/* pie de página */
+.pie-sitio{background:var(--tinta);color:var(--papel-2);padding:40px 0;font-size:.82em;}
+.pie-sitio .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;}
+.pie-sitio img{height:46px;width:auto;}
+.pie-sitio .logos{margin-top:0;gap:32px;}
+
+/* ---------- Visor ---------- */
+#visor{position:fixed;inset:0;background:#000;z-index:50;display:none;touch-action:none;}
+#visor.on{display:block;}
+#visor .lienzo{position:absolute;inset:0 0 96px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+#visor .lienzo img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;transition:transform .25s ease;}
+#visor .lienzo img.arrastrando{transition:none;}
+#visor .barra{position:absolute;left:0;right:0;bottom:0;height:96px;padding:0 16px;display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:12px;color:var(--papel);background:var(--tinta);}
+#visor .leyenda{text-align:center;font-size:15px;line-height:1.35;}
+#visor .leyenda b{display:block;}
+#visor .cont{font-size:13px;color:var(--tenue);margin-top:4px;}
+#visor .flecha{width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:2px solid #6E665D;}
+#visor .flecha[disabled]{opacity:.2;cursor:default;}
+#visor .flecha svg{width:28px;height:28px;}
+#visor .cerrar{position:absolute;top:16px;right:16px;width:56px;height:56px;background:var(--papel);color:var(--tinta);display:flex;align-items:center;justify-content:center;z-index:2;}
+#visor .cerrar svg{width:28px;height:28px;}
+#visor .ayuda{position:absolute;top:30px;left:20px;font-size:13px;color:var(--tenue);}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+</style>
+</head>
+<body>
+
+<header class="cab">
+  <div class="wrap">
+    <a class="marca" href="#/" aria-label="Inicio: Humanizando la ausencia"><img src="img/identidad/logo02.png" alt="Humanizando la ausencia"></a>
+    <nav class="menu-sup" aria-label="Secciones">
+      <a href="#/proyecto" data-ruta="proyecto">El proyecto</a>
+      <a href="#/exploraciones" data-ruta="exploraciones">Exploraciones</a>
+      <a href="#/prototipos" data-ruta="prototipos">Prototipos</a>
+      <a class="ig" href="https://www.instagram.com/humanizar.la.ausencia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ INICIO ============ -->
+  <div class="pagina" id="p-inicio">
+    <section class="portada">
+      <div class="wrap">
+        <div class="lockup" id="lockup">
+          <img src="img/identidad/logo02.png" alt="Humanizando la ausencia" style="width:100%">
+          <p class="sub"><span data-ajuste>Representación de datos sobre</span><span data-ajuste>femicidios en el Sur Austral</span></p>
+        </div>
+      </div>
+      <div class="franja" aria-hidden="true"><div class="pista" id="pista"></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <p class="lead">Un proyecto de investigación-creación que traduce datos sobre femicidios en imágenes que dan cuenta de la magnitud de la pérdida de una vida, resguardando la dignidad de las víctimas.</p>
+        <div class="puertas">
+          <a class="puerta" href="#/proyecto">
+            <span class="foto"><img src="img/marco/m16.jpg" alt=""></span>
+            <span class="txt"><h2>El proyecto</h2><p>Por qué y cómo representar estos datos de otra manera.</p></span>
+          </a>
+          <a class="puerta" href="#/exploraciones">
+            <span class="foto"><img src="img/laborantes/img_1228_2.jpg" alt=""></span>
+            <span class="txt"><h2>Exploraciones gráficas</h2><p>Tintas, carboncillo y acuarelas con estudiantes laborantes.</p></span>
+          </a>
+          <a class="puerta" href="#/prototipos">
+            <span class="foto"><img src="img/prototipos/jose-quilodran/rrss.jpg" alt=""></span>
+            <span class="txt"><h2>Prototipos</h2><p>Propuestas de estudiantes de Diseño UACh para medios de comunicación.</p></span>
+          </a>
+        </div>
+        <div class="instagram">
+          <img class="qr" src="img/identidad/qr-transp.png" alt="Código QR de @humanizar.la.ausencia">
+          <div>
+            <b>Síguenos en Instagram</b>
+            <span class="solo-pc">Escanea el código con la cámara de tu celular o entra a </span><span class="solo-movil">Encuentra el avance del proyecto en </span>@humanizar.la.ausencia<br>
+            <a class="boton" href="https://www.instagram.com/humanizar.la.ausencia/" target="_blank" rel="noopener">Abrir Instagram</a>
+          </div>
+        </div>
+        <p class="apoyo">Si tú o alguien cercano vive violencia de género, puedes llamar gratis y de forma confidencial al <b>1455</b> o escribir al WhatsApp <b>+56 9 9700 7000</b> (SernamEG).</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ EL PROYECTO ============ -->
+  <div class="pagina" id="p-proyecto">
+    <section class="sec"><div class="wrap">
+      <h1 class="titulo">Humanizar la ausencia</h1>
+      <p>Las cifras de femicidio suelen comunicarse de dos maneras que fallan:</p>
+      <div class="dilema">
+        <div><b>Tablas y números</b><span>Indicadores que reducen vidas e historias a registros estadísticos.</span></div>
+        <div><b>Sensacionalismo</b><span>Imágenes explícitas del horror que revictimizan y anestesian a quien mira.</span></div>
+      </div>
+      <p class="camino">Este proyecto busca otro camino: piezas visuales que visualicen los datos y transmitan la magnitud de la pérdida sin recurrir a la violencia explícita.</p>
+      <div class="fuente" id="fuente">
+        <span class="n">129</span>
+        <p>casos registrados por la <b>Red Chilena contra la Violencia hacia las Mujeres</b> en la Macrozona Sur Austral (Los Ríos, Los Lagos, Aysén y Magallanes), entre 2010&nbsp;y&nbsp;2026.</p>
+      </div>
+      <p class="fuente-nota">Esta fuente independiente incluye casos que las cifras oficiales dejan fuera, como los suicidios femicidas y los lesbofemicidios.</p>
+    </div></section>
+
+    <section class="sec oscuro"><div class="wrap">
+      <h2>¿Desde dónde miramos los datos?</h2>
+      <div class="marcos">
+        <div class="marco">
+          <h3>Feminismo de datos</h3>
+          <p class="ref">Catherine D'Ignazio y Lauren Klein, 2020</p>
+          <p class="cita">Lo que se cuenta, cuenta.</p>
+          <p>Los datos no son neutros: expresan relaciones de poder. Visualizarlos exige reconocer desde qué cuerpo y territorio se mira, hacer visible lo que el registro oficial omite y validar la emoción como forma de comprender.</p>
+        </div>
+        <div class="marco">
+          <h3>Humanismo de datos</h3>
+          <p class="ref">Giorgia Lupi, 2017</p>
+          <p>Reconectar los números con las personas que los originan. Por eso el proyecto trabaja con tinta china, veladuras de acuarela y carboncillo: la huella manual devuelve a cada dato su carácter único.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="sec"><div class="wrap">
+      <h2>El concepto de la ausencia</h2>
+      <p>En lugar de mostrar la agresión, usamos metáforas visuales a través del uso de objetos cotidianos (una taza, una mesa, un tejido). También usamos la retórica visual de la elipsis, que funciona por sustracción, para la configuración gráfica de los signos.</p>
+      <figure class="elipsis">
+        <svg viewBox="0 0 800 520" aria-hidden="true">
+          <rect width="800" height="520" fill="#2A2622"/>
+          <path d="M250 130 h300 v190 a150 120 0 0 1 -300 0 z" fill="#E1D9CD"/>
+          <path d="M550 170 h40 a70 70 0 0 1 0 140 h-52" fill="none" stroke="#E1D9CD" stroke-width="30"/>
+          <path d="M232 470 h336" stroke="#E1D9CD" stroke-width="10" stroke-linecap="round"/>
+          <path d="M398 130 C 396 165, 390 190, 386 212 L 352 262 L 380 272 C 370 280, 376 289, 370 295 C 380 300, 372 312, 377 318 C 368 336, 378 356, 400 362 C 404 388, 400 410, 408 438" fill="none" stroke="#2A2622" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M470 130 l14 22 16 -22 z" fill="#2A2622"/>
+        </svg>
+        <figcaption><b>Elipsis por sustracción</b><span>Una taza quebrada cuya grieta dibuja el perfil de un rostro: la imagen no muestra la agresión, pero deja ver lo que se rompió.</span></figcaption>
+      </figure>
+    </div></section>
+
+    <section class="sec oscuro"><div class="wrap">
+      <h2>Cinco ejes, cinco metáforas</h2>
+      <p class="leve">Cada hebra se corta en el punto exacto que indica el dato. Las líneas punteadas muestran lo que falta para el total.</p>
+      <div class="ejes" id="ejes"></div>
+      <p class="nota">Fuente: sistematización de 129 casos del registro de la Red Chilena contra la Violencia hacia las Mujeres, Macrozona Sur Austral, 2010–2026.</p>
+    </div></section>
+
+    <section class="sec"><div class="wrap">
+      <h2>Antecedentes en el taller</h2>
+      <p>Exploraciones del signo realizadas por estudiantes del taller optativo Diseño y visualización de información en 2025.</p>
+      <div class="carrusel" id="carrusel-marco"></div>
+      <div class="carr-ctrl">
+        <button data-carr="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button data-carr="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="desliza">Desliza o usa las flechas para ver más. Toca una imagen para ampliarla.</p>
+    </div></section>
+
+    <section class="sec" style="padding-top:0"><div class="wrap">
+      <h2>Cómo se evaluarán las piezas</h2>
+      <p>Las visualizaciones se pondrán a prueba con la comunidad en la Casa de la Mujer y Diversidad de Valdivia, en tres niveles (Baldwin y Roberts, 2019).</p>
+      <div class="niveles">
+        <div><b>Técnico</b><span>¿Se leen correctamente las escalas, jerarquías y contrastes del dato?</span></div>
+        <div><b>Semántico</b><span>¿Se entiende la metáfora del objeto cotidiano y lo que falta en él?</span></div>
+        <div><b>Ético</b><span>¿Genera conexión empática y resguarda la dignidad, sin morbo ni revictimización?</span></div>
+      </div>
+    </div></section>
+
+    <section class="sec oscuro"><div class="wrap">
+      <h2>Equipo</h2>
+      <dl class="creditos">
+        <div><dt>Investigadora responsable</dt><dd>Mg. Karen Carrera de la Barra, Instituto de Diseño, Facultad de Arquitectura y Artes, UACh</dd></div>
+        <div><dt>Equipo de trabajo</dt><dd>Dra. Cynthia Vergara Maldonado, Instituto de Salud Sexual y Reproductiva, Facultad de Medicina, UACh<br>Prof. Catalina Meneses, Instituto de Diseño, Facultad de Arquitectura y Artes, UACh</dd></div>
+        <div><dt>Estudiantes laborantes</dt><dd>Mika Bartulin, Mª Francisca García, Valentina Lagos, Paksy Vera</dd></div>
+        <div><dt>Socios territoriales</dt><dd>Red Chilena contra la Violencia hacia las Mujeres · Casa de la Mujer y Diversidad, Ilustre Municipalidad de Valdivia</dd></div>
+        <div><dt>Financiamiento</dt><dd>Fondo de Investigación y Creación Artística VIDCA HACS 2026 (CA002CO2030-26) · Proyecto Conocimientos 2030 UACh / ANID (CON24E20013)</dd></div>
+      </dl>
+    </div></section>
+  </div>
+
+  <!-- ============ EXPLORACIONES ============ -->
+  <div class="pagina" id="p-exploraciones">
+    <section class="sec"><div class="wrap">
+      <h1 class="titulo">Exploraciones gráficas</h1>
+      <p>Las y los estudiantes laborantes de Diseño tradujeron los datos sobre femicidios en la Macrozona Sur en exploraciones análogas.</p>
+      <p class="nombres">Mika Bartulin, Mª Francisca García, Valentina Lagos, Paksy Vera</p>
+      <div class="grupo"><h3>Técnicas</h3><div class="chips"><span>Tintas</span><span>Carboncillo</span><span>Acuarelas</span></div></div>
+      <div class="grupo"><h3>Signos cotidianos</h3><div class="chips"><span>Sillas vacías</span><span>Tazas rotas</span><span>Tejidos interrumpidos</span><span>Anclas</span><span>Bosques</span><span>Voces</span><span>Manos</span></div></div>
+      <div class="grupo"><h3>Para codificar los cinco ejes</h3><div class="chips ejes-c"><span>Inacción estatal</span><span>Aislamiento territorial</span><span>Ciclo vital</span><span>Espacio doméstico</span><span>Precarización laboral</span></div></div>
+      <button class="resumen" data-ver="exploraciones" data-i="0"><img src="img/laborantes/resumen.jpg" alt="Selección de exploraciones gráficas"></button>
+    </div></section>
+    <section class="sec" style="padding-top:0"><div class="wrap">
+      <h2>En el taller</h2>
+      <p class="leve">Toca una foto para ampliarla.</p>
+      <div class="mosaico" id="mosaico"></div>
+    </div></section>
+  </div>
+
+  <!-- ============ PROTOTIPOS ============ -->
+  <div class="pagina" id="p-prototipos">
+    <section class="sec"><div class="wrap">
+      <h1 class="titulo">Prototipos</h1>
+      <p>En el taller optativo Diseño y visualización de información, cada estudiante trabajó con datos de la Red Chilena contra la Violencia hacia las Mujeres y propuso una visualización para tres medios: la página impresa de un diario, una página web y una pieza para redes sociales.</p>
+      <div class="lista" id="lista"></div>
+    </div></section>
+  </div>
+
+  <!-- ============ DETALLE ============ -->
+  <div class="pagina" id="p-detalle">
+    <section class="sec" id="detalle"><div class="wrap">
+      <a class="volver" href="#/prototipos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>Todos los prototipos</a>
+      <h1 id="d-titulo"></h1>
+      <p class="autora" id="d-autora"></p>
+      <p class="desc" id="d-desc"></p>
+      <div class="pestanas" id="d-pestanas"></div>
+      <button class="lamina" id="d-lamina" aria-label="Ampliar imagen">
+        <img id="d-img" alt="">
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>Ampliar</span>
+      </button>
+    </div></section>
+  </div>
+</main>
+
+<footer class="pie-sitio">
+  <div class="wrap">
+    <div class="logos">
+      <img src="img/identidad/uach-blanco.png" alt="Universidad Austral de Chile">
+      <img src="img/identidad/co2030-blanco.png" alt="Conocimientos 2030 HACS UACh">
+      <img src="img/identidad/anid-blanco.png" alt="Ministerio de Ciencia y ANID">
+    </div>
+    <span>Humanizando la ausencia · Universidad Austral de Chile · 2026</span>
+  </div>
+</footer>
+
+<nav class="menu-inf" aria-label="Secciones">
+  <a href="#/proyecto" data-ruta="proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>El proyecto</a>
+  <a href="#/exploraciones" data-ruta="exploraciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20c4-1 6-4 8-8s4-6 8-8"/><circle cx="7" cy="7" r="2.5"/></svg>Exploraciones</a>
+  <a href="#/prototipos" data-ruta="prototipos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="8" height="7"/><rect x="13" y="4" width="8" height="7"/><rect x="3" y="13" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/></svg>Prototipos</a>
+  <a href="https://www.instagram.com/humanizar.la.ausencia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+</nav>
+
+<!-- Visor -->
+<div id="visor" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <p class="ayuda">Toca dos veces para acercar · Desliza para cambiar</p>
+  <button class="cerrar" id="v-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="lienzo" id="v-lienzo"><img id="v-img" alt=""></div>
+  <div class="barra">
+    <button class="flecha" id="v-ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="leyenda"><span id="v-leyenda"></span><div class="cont" id="v-cont"></div></div>
+    <button class="flecha" id="v-sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONTENIDO EDITABLE
+   Para agregar un proyecto: crea img/prototipos/nombre-apellido/ con
+   prensa.jpg, web.jpg y rrss.jpg, y copia un bloque de PROTOTIPOS.
+   ===================================================================== */
+const PROTOTIPOS = [
+  {
+    carpeta: "eugenia-mayorga",
+    titulo: "¿Quién corta la hebra de la vida?",
+    autora: "Eugenia Mayorga",
+    anio: "Taller 2025",
+    portada: "rrss",
+    descripcion: "Femicidios contra mujeres mayores de 65 años en Chile, cometidos en 2016 y 2017. Cada hebra representa una vida: su color y forma indican el vínculo con el agresor, la zona del país y el estado del caso; las tijeras marcan dónde fue cortada."
+  },
+  {
+    carpeta: "francisca-huerta",
+    titulo: "Devolver al remitente",
+    autora: "Francisca Huerta Sandoval",
+    anio: "Taller 2025",
+    portada: "prensa",
+    descripcion: "Casos de suicidios femicidas entre 2017 y 2024: mujeres que acabaron con su vida a causa de la violencia machista, la impunidad de sus agresores y la negligencia de las instituciones. Cada caso es una carta que vuelve a quien la envió."
+  },
+  {
+    carpeta: "jose-quilodran",
+    titulo: "Hasta que él los separe",
+    autora: "José Quilodrán",
+    anio: "Taller 2025",
+    portada: "rrss",
+    descripcion: "Femicidios cometidos por cónyuges en Chile en 2016. Toma la promesa matrimonial y los anillos como símbolo, y distingue los casos en que existía una denuncia previa de maltrato de aquellos en que no."
+  }
+];
+
+const PIEZAS = [
+  {id:"prensa", nombre:"Diario impreso"},
+  {id:"web",    nombre:"Página web"},
+  {id:"rrss",   nombre:"Redes sociales"}
+];
+
+const LABORANTES = ["img_1228_2","img_1110","img_1023","img_1231_2","img_1113","img_1277","img_1234_2","img_9928","img_1283"];
+
+const MARCO = [
+  {img:"m13", autora:"Rayen Quiroz y Constanza Gómez", tema:"Relación entre concepto y expresividad en obras de arte"},
+  {img:"m14", autora:"Yarett Carrasco", tema:"Espejo: reflejos de vidas invisibilizadas"},
+  {img:"m15", autora:"Florencia Rodríguez", tema:"Exploración del signo"},
+  {img:"m16", autora:"Javiera Velásquez", tema:"Exploración del signo"},
+  {img:"m17", autora:"Javiera Velásquez", tema:"Variables visuales y boceto"},
+  {img:"m18", autora:"Valentina Henríquez", tema:"Exploración del signo"},
+  {img:"m19", autora:"Valentina Henríquez", tema:"Exploración del signo"},
+  {img:"m20", autora:"Valentina Henríquez", tema:"Exploración del signo"}
+];
+
+/* Cinco ejes temáticos (matriz del marco teórico) */
+const EJES = [
+  {titulo:"Inacción estatal", cifra:"17,83", u:"%",
+   que:"de los casos fueron sobreseídos por el suicidio del femicida: 23 de 129.",
+   tipo:"hebras", filas:[
+     {v:17.83, nombre:"Sobreseídos por suicidio del femicida", valor:"17,83% · 23 casos", destaca:true},
+     {v:38,    nombre:"Víctimas con denuncias previas desatendidas", valor:"más del 38%"}],
+   metafora:"documento judicial, timbre administrativo, silla vacía."},
+  {titulo:"Aislamiento territorial", cifra:"12,90", u:"por 100 mil habitantes",
+   que:"es la tasa de femicidios en Aysén, la más alta de la macrozona: un 55,6% sobre el promedio.",
+   tipo:"tasas", filas:[
+     {v:12.90, nombre:"Aysén", valor:"12,90", destaca:true},
+     {v:8.29,  nombre:"Promedio de la macrozona", valor:"8,29"}],
+   nota:"Femicidios por cada 100 mil habitantes.",
+   metafora:"ancla deteriorada, soga extendida, embarcación austral."},
+  {titulo:"Ciclo vital", cifra:"27", u:"vidas",
+   que:"en los extremos de la vida: 11 niñas y adolescentes y 16 adultas mayores, el 20,93% de los casos.",
+   tipo:"hebras", filas:[
+     {v:8.53,  nombre:"Niñas y adolescentes", valor:"8,53% · 11 casos", destaca:true},
+     {v:41.09, nombre:"Jóvenes", valor:"41,09% · 53 casos"},
+     {v:37.21, nombre:"Adultas", valor:"37,21% · 48 casos"},
+     {v:12.40, nombre:"Adultas mayores", valor:"12,40% · 16 casos", destaca:true}],
+   metafora:"capullo, mariposa, hoja seca, hebra tejida."},
+  {titulo:"Espacio doméstico", cifra:"78,29", u:"%",
+   que:"de los femicidios fueron cometidos por parejas o exparejas: 101 de 129. Junto a los familiares, el 89,14% ocurrió en el círculo íntimo.",
+   tipo:"hebras", filas:[
+     {v:78.29, nombre:"Parejas o exparejas", valor:"78,29% · 101 casos", destaca:true},
+     {v:10.85, nombre:"Familiares", valor:"10,85% · 14 casos"}],
+   metafora:"mesa servida, marco familiar, taza de té quebrada."},
+  {titulo:"Precarización laboral", cifra:"65,12", u:"%",
+   que:"de las víctimas no tienen registro de su ocupación, ni en la prensa ni en el Estado: 84 de 129 fichas.",
+   tipo:"veladura", v:65.12, izq:"Sin registro · 84 casos", der:"Con registro · 45",
+   metafora:"herramientas y oficios en serie con un integrante faltante."}
+
+];
+
+
+/* =====================================================================
+   FUNCIONAMIENTO
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* Hebra con ondulación leve, como trazo a mano */
+function hebra(x1, x2, y, amp, fase){
+  let d = `M${x1} ${y}`;
+  for(let x=x1+20; x<=x2; x+=20){
+    const yy = y + Math.sin((x+fase)/38)*amp + Math.sin((x+fase)/13)*amp*.25;
+    d += ` L${x} ${yy.toFixed(1)}`;
+  }
+  return d;
+}
+
+function svgEje(e, W){
+  W = Math.max(260, Math.round(W||600));
+  const crema="#E1D9CD", nar="#D55200", gris="#7A7268", tenue="#A99F92";
+  const fs = W<420 ? 13 : 15;
+  const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" fill="${o.c||tenue}" font-size="${o.s||fs}" font-family="Montserrat" font-weight="${o.w||500}" text-anchor="${o.a||'start'}">${t}</text>`;
+  if(e.tipo==="hebras" || e.tipo==="tasas"){
+    const max = e.tipo==="tasas" ? 14 : 100, H=66;
+    let out="";
+    e.filas.forEach((f,i)=>{
+      const y=i*H, yl=y+40, xc=W*f.v/max, c=f.destaca?crema:gris, col=f.destaca?crema:tenue;
+      out += txt(0,y+16,f.nombre,{c:col,w:600});
+      out += `<path d="${hebra(xc,W,yl,3,i*50)}" fill="none" stroke="#5A534B" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+      out += `<path d="${hebra(0,Math.max(xc,6),yl,3,i*50)}" fill="none" stroke="${c}" stroke-width="${f.destaca?9:6}" stroke-linecap="round"/>`;
+      out += `<line x1="${xc+8}" y1="${yl-12}" x2="${xc+8}" y2="${yl+12}" stroke="${nar}" stroke-width="3"/>`;
+      const anchoValor = f.valor.length*fs*0.62;
+      if(xc+20+anchoValor < W) out += `<rect x="${xc+14}" y="${yl-11}" width="${anchoValor+12}" height="22" fill="#3A3530"/>` + txt(xc+20,yl+5,f.valor,{c:col,w:700});
+      else out += txt(W,y+16,f.valor,{c:col,w:700,a:"end"});
+    });
+    const h=e.filas.length*H;
+    out += e.tipo==="tasas" ? txt(0,h+8,"0",{s:fs-2})+txt(W,h+8,"14 por 100 mil",{s:fs-2,a:"end"}) : txt(0,h+8,"0%",{s:fs-2})+txt(W,h+8,"100% de los casos",{s:fs-2,a:"end"});
+    return `<svg viewBox="0 0 ${W} ${h+12}" width="${W}" height="${h+12}">${out}</svg>`;
+  }
+  if(e.tipo==="veladura"){
+    const xc = W*e.v/100;
+    return `<svg viewBox="0 0 ${W} 104" width="${W}" height="104">
+      <rect x="0" y="0" width="${xc}" height="48" fill="${crema}" opacity=".16"/>
+      <rect x="${xc}" y="0" width="${W-xc}" height="48" fill="${nar}"/>
+      ${txt(0,72,e.izq,{c:crema,w:700})}
+      ${txt(W,72,e.der,{c:crema,w:700,a:"end"})}
+      ${txt(0,98,"La veladura representa lo que no se registró",{s:fs-2})}
+    </svg>`;
+  }
+  return "";
+}
+
+
+
+
+/* Construcción de contenidos */
+function construir(){
+  const fr = ["img/laborantes/resumen.jpg","img/prototipos/eugenia-mayorga/rrss.jpg","img/laborantes/img_1110.jpg","img/marco/m16.jpg","img/prototipos/jose-quilodran/rrss.jpg","img/laborantes/img_1228_2.jpg","img/marco/m14.jpg","img/prototipos/francisca-huerta/prensa.jpg"];
+  $("#pista").innerHTML = [...fr,...fr].map(s=>`<img src="${s}" alt="" loading="lazy">`).join("");
+
+  _resto();
+}
+function pintarEjes(){
+  if(!$("#p-proyecto").classList.contains("on")) return;
+  const caja=$("#ejes"); if(!caja) return;
+  caja.innerHTML = EJES.map((e,i)=>`
+    <article class="eje">
+      <h3>${i+1}. ${e.titulo}</h3>
+      <div class="cifra">${e.cifra}<small class="${e.u.length>3?'larga':''}">${e.u}</small></div>
+      <p class="que">${e.que}</p>
+      ${svgEje(e, 600)}
+      ${e.nota?`<p class="metafora" style="font-style:normal">${e.nota}</p>`:""}
+      <p class="metafora">Posibles metáforas: ${e.metafora}</p>
+    </article>`).join("");
+  // ancho real de cada gráfico
+  caja.querySelectorAll(".eje").forEach((art,i)=>{
+    const cs=getComputedStyle(art); const w=art.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    art.querySelector("svg").outerHTML=svgEje(EJES[i], w);
+  });
+}
+function _resto(){
+  $("#carrusel-marco").innerHTML = MARCO.map((m,i)=>`
+    <button data-ver="marco" data-i="${i}">
+      <img src="img/marco/${m.img}.jpg" alt="${m.tema}, por ${m.autora}">
+      <div class="pie"><b>${m.autora}</b>${m.tema}</div>
+    </button>`).join("");
+
+  $("#mosaico").innerHTML = LABORANTES.map((f,i)=>`
+    <button data-ver="exploraciones" data-i="${i+1}"><img src="img/laborantes/${f}.jpg" alt="Sesión de exploración gráfica" loading="lazy"></button>`).join("");
+
+  $("#lista").innerHTML = PROTOTIPOS.map((p,i)=>`
+    <a class="proyecto" href="#/prototipos/${i+1}">
+      <div class="portadita" style="background-image:url('img/prototipos/${p.carpeta}/${p.portada}.jpg')"></div>
+      <div class="info">
+        <h3>${p.titulo}</h3>
+        <div class="autora">${p.autora} · ${p.anio}</div>
+        <span class="ver">Ver proyecto</span>
+      </div>
+    </a>`).join("");
+}
+construir();
+
+/* El título 129 y el texto forman un solo bloque: el número se ajusta al alto del texto */
+function ajustar129(){
+  const f=$("#fuente"); if(!f || !f.offsetParent) return;
+  const n=f.querySelector(".n"), p=f.querySelector("p");
+  const fs=parseFloat(getComputedStyle(p).fontSize), lh=parseFloat(getComputedStyle(p).lineHeight)/fs;
+  let tam=160;
+  for(let k=0;k<4;k++){
+    n.style.fontSize=tam+"px";
+    const alto=p.getBoundingClientRect().height - fs*(lh-1) - fs*.25;
+    tam=Math.max(60, Math.min(260, alto/0.7125, f.clientWidth*0.42/1.3375));
+  }
+  n.style.fontSize=tam+"px";
+}
+/* Las dos líneas del subtítulo de portada ocupan el mismo ancho que el logo */
+function ajustarLockup(){
+  const L=$("#lockup"); if(!L || !L.offsetParent) return;
+  const W=L.getBoundingClientRect().width;
+  L.querySelectorAll("[data-ajuste]").forEach(s=>{
+    s.style.fontSize="40px"; s.style.display="inline-block";
+    const w=s.getBoundingClientRect().width; s.style.fontSize=(40*W/w*0.995)+"px"; s.style.display="block";
+  });
+}
+
+/* Rutas: #/ · #/proyecto · #/exploraciones · #/prototipos · #/prototipos/1 */
+let proy=0, pieza=0;
+function enrutar(){
+  const partes=(location.hash.replace(/^#\/?/,"")||"").split("/");
+  let id=partes[0]||"inicio";
+  if(id==="prototipos" && partes[1]){ const i=parseInt(partes[1],10)-1; if(PROTOTIPOS[i]){ abrirProyecto(i); id="detalle"; } }
+  if(!$("#p-"+id)) id="inicio";
+  $$(".pagina").forEach(p=>p.classList.toggle("on", p.id==="p-"+id));
+  const activo = id==="detalle" ? "prototipos" : id;
+  $$("[data-ruta]").forEach(a=>a.classList.toggle("act", a.dataset.ruta===activo));
+  const titulos={inicio:"Humanizando la ausencia",proyecto:"El proyecto",exploraciones:"Exploraciones gráficas",prototipos:"Prototipos",detalle:PROTOTIPOS[proy]?PROTOTIPOS[proy].titulo:""};
+  document.title = id==="inicio" ? "Humanizando la ausencia · Representación de datos sobre femicidios en el Sur Austral" : titulos[id]+" · Humanizando la ausencia";
+  window.scrollTo(0,0);
+  requestAnimationFrame(()=>{ajustarLockup(); ajustar129(); pintarEjes();});
+}
+addEventListener("hashchange", enrutar);
+let _rt; addEventListener("resize", ()=>{clearTimeout(_rt); _rt=setTimeout(()=>{ajustarLockup(); ajustar129(); pintarEjes();},120);});
+document.fonts && document.fonts.ready.then(()=>{ajustarLockup(); ajustar129(); pintarEjes();});
+
+function abrirProyecto(i){
+  proy=i;
+  const p=PROTOTIPOS[i];
+  $("#d-titulo").textContent=p.titulo;
+  $("#d-autora").textContent=p.autora+" · "+p.anio;
+  $("#d-desc").textContent=p.descripcion;
+  $("#d-pestanas").innerHTML=PIEZAS.map((z,k)=>`<button data-pieza="${k}">${z.nombre}</button>`).join("");
+  mostrarPieza(0);
+}
+function mostrarPieza(k){
+  pieza=k; const p=PROTOTIPOS[proy];
+  $("#d-img").src=`img/prototipos/${p.carpeta}/${PIEZAS[k].id}.jpg`;
+  $("#d-img").alt=`${PIEZAS[k].nombre}: ${p.titulo}`;
+  $$("#d-pestanas button").forEach((b,j)=>{b.classList.toggle("act", j===k); b.setAttribute("aria-pressed", j===k);});
+}
+
+/* Visor */
+let conj=[], vi=0, zoom=1, px=0, py=0, origenVisor="";
+function conjunto(nombre){
+  if(nombre==="marco") return MARCO.map(m=>({src:`img/marco/${m.img}.jpg`, leyenda:`<b>${m.autora}</b>${m.tema}`}));
+  if(nombre==="exploraciones") return [{src:"img/laborantes/resumen.jpg", leyenda:"<b>Exploraciones gráficas</b>Selección de piezas de las y los laborantes"}]
+    .concat(LABORANTES.map(f=>({src:`img/laborantes/${f}.jpg`, leyenda:"<b>Sesión de exploración</b>Estudiantes laborantes de Diseño"})));
+  if(nombre==="proyecto"){ const p=PROTOTIPOS[proy]; return PIEZAS.map(z=>({src:`img/prototipos/${p.carpeta}/${z.id}.jpg`, leyenda:`<b>${p.titulo}</b>${z.nombre} · ${p.autora}`})); }
+  return [];
+}
+function abrirVisor(nombre,i){ origenVisor=nombre; conj=conjunto(nombre); vi=i; pintarVisor(); $("#visor").classList.add("on"); document.body.style.overflow="hidden"; $("#v-cerrar").focus(); }
+function pintarVisor(){
+  zoom=1; px=0; py=0; aplicar();
+  $("#v-img").src=conj[vi].src;
+  $("#v-leyenda").innerHTML=conj[vi].leyenda;
+  $("#v-cont").textContent=conj.length>1?`${vi+1} de ${conj.length}`:"";
+  $("#v-ant").disabled=vi===0; $("#v-sig").disabled=vi===conj.length-1;
+}
+function aplicar(){ $("#v-img").style.transform=`translate(${px}px,${py}px) scale(${zoom})`; }
+function moverVisor(d){ const n=vi+d; if(n<0||n>=conj.length) return; vi=n; pintarVisor(); }
+function cerrarVisor(){ $("#visor").classList.remove("on"); document.body.style.overflow=""; if(origenVisor==="proyecto") mostrarPieza(vi); }
+
+(function(){
+  const L=$("#v-lienzo"), img=$("#v-img");
+  const pts=new Map(); let ini=null, ultimo=0, pinch0=null;
+  L.addEventListener("pointerdown",e=>{
+    L.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===1) ini={x:e.clientX,y:e.clientY,px,py,t:Date.now()};
+    if(pts.size===2){ const [a,b]=[...pts.values()]; pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoom}; }
+    img.classList.add("arrastrando");
+  });
+  L.addEventListener("pointermove",e=>{
+    if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2&&pinch0){ const [a,b]=[...pts.values()]; zoom=Math.min(4,Math.max(1,pinch0.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch0.d)); if(zoom===1){px=0;py=0;} aplicar(); return; }
+    if(!ini) return;
+    const dx=e.clientX-ini.x, dy=e.clientY-ini.y;
+    if(zoom>1){px=ini.px+dx; py=ini.py+dy;} else {px=dx*.6; py=0;}
+    aplicar();
+  });
+  const fin=e=>{
+    pts.delete(e.pointerId); img.classList.remove("arrastrando");
+    if(pts.size>0){pinch0=null; return;} if(!ini) return;
+    const dx=e.clientX-ini.x, dy=e.clientY-ini.y, dt=Date.now()-ini.t;
+    if(zoom===1 && Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)) moverVisor(dx<0?1:-1);
+    else if(zoom===1){px=0;py=0;aplicar();}
+    if(Math.abs(dx)<10&&Math.abs(dy)<10&&dt<300){ const ahora=Date.now(); if(ahora-ultimo<350){zoom=zoom>1?1:2.5;px=0;py=0;aplicar();ultimo=0;} else ultimo=ahora; }
+    ini=null; pinch0=null;
+  };
+  L.addEventListener("pointerup",fin); L.addEventListener("pointercancel",fin);
+  L.addEventListener("wheel",e=>{e.preventDefault(); zoom=Math.min(4,Math.max(1,zoom*(e.deltaY<0?1.15:1/1.15))); if(zoom===1){px=0;py=0;} aplicar();},{passive:false});
+})();
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-ver],[data-pieza],[data-carr]"); if(!t) return;
+  if(t.dataset.ver) abrirVisor(t.dataset.ver,+t.dataset.i);
+  else if(t.dataset.pieza) mostrarPieza(+t.dataset.pieza);
+  else if(t.dataset.carr){ const c=$("#carrusel-marco"); c.scrollBy({left:+t.dataset.carr*c.querySelector("button").offsetWidth+20*(+t.dataset.carr),behavior:"smooth"}); }
+});
+$("#d-lamina").addEventListener("click",()=>abrirVisor("proyecto",pieza));
+$("#v-cerrar").addEventListener("click",cerrarVisor);
+$("#v-ant").addEventListener("click",()=>moverVisor(-1));
+$("#v-sig").addEventListener("click",()=>moverVisor(1));
+document.addEventListener("keydown",e=>{
+  if(!$("#visor").classList.contains("on")) return;
+  if(e.key==="Escape") cerrarVisor();
+  if(e.key==="ArrowLeft") moverVisor(-1);
+  if(e.key==="ArrowRight") moverVisor(1);
+});
+
+enrutar();
+</script>
+</body>
+</html>
